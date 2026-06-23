@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>batiq. — Webbteknik för Sveriges tekniksektor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent: #c3cba2;
+      --accent-glow: rgba(195,203,162,0.15);
+      --accent-border: rgba(195,203,162,0.35);
+      --bg-primary: #0b1310;
+      --bg-deep: #070c0a;
+      --bg-card: #0f1a16;
+      --bg-card-hover: #121f1a;
+      --text-primary: #f0f2ed;
+      --text-secondary: #8a9890;
+      --text-muted: #4a5550;
+      --border: #1a2820;
+      --border-light: #223028;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-pill: 999px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* GRID BACKGROUND */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(195,203,162,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(195,203,162,0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
+    section { position: relative; z-index: 1; }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(7,12,10,0.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.03em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+
+    /* Nav status — ghost pill */
+    .nav-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-pill);
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+    .status-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* HERO */
+    #hero {
+      padding: 152px 0 96px;
+      background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(195,203,162,0.05) 0%, transparent 65%);
+      text-align: center;
+    }
+
+    /* Hero eyebrow — ghost pill (same style as nav-status) */
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-pill);
+      font-size: 0.7rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 1.75rem;
+    }
+    .hero-eyebrow-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 4.25rem);
+      font-weight: 800;
+      line-height: 1.07;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+      max-width: 840px;
+      margin: 0 auto 1.5rem;
+    }
+    h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .hero-sub {
+      font-size: 1.0625rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      max-width: 560px;
+      line-height: 1.75;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 0.875rem;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Buttons — all rounded */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8125rem 1.625rem;
+      background: var(--accent);
+      color: #0b1310;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-primary:hover {
+      background: #d4dbb6;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 28px rgba(195,203,162,0.28);
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8125rem 1.625rem;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-ghost:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .btn-ghost svg, .btn-primary svg { flex-shrink: 0; }
+
+    /* METRICS BAR */
+    #metrics {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-deep);
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .metric-item {
+      padding: 1.75rem 2.25rem;
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .metric-item:last-child { border-right: none; }
+    .metric-icon {
+      width: 40px; height: 40px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--bg-card);
+      color: var(--accent);
+    }
+    .metric-text { display: flex; flex-direction: column; gap: 0.2rem; }
+    .metric-label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .metric-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .metric-sub {
+      font-size: 0.6875rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* SECTION SHARED */
+    .section-tag {
+      display: inline-block;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.625rem;
+    }
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      line-height: 1.12;
+    }
+    .section-intro {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      line-height: 1.75;
+    }
+
+    /* SERVICES */
+    #services { padding: 96px 0; }
+    .services-header { margin-bottom: 3rem; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    .service-card {
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem 2.5rem;
+      transition: all 0.25s ease;
+    }
+    .service-card:hover {
+      background: var(--bg-card);
+      border-color: var(--border-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .service-id {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 0.875rem;
+      font-family: 'Courier New', monospace;
+    }
+    .service-name {
+      font-size: 1.1875rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.875rem;
+      letter-spacing: -0.02em;
+    }
+    .service-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.72;
+    }
+
+    /* AUDIT */
+    #audit {
+      padding: 80px 0;
+      background: var(--bg-deep);
+    }
+    .audit-inner {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--bg-primary);
+      overflow: hidden;
+    }
+    .audit-header {
+      padding: 2.5rem 2.75rem 2.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .audit-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .audit-left {
+      padding: 2.5rem 2.75rem;
+      border-right: 1px solid var(--border);
+    }
+    .audit-right {
+      padding: 2.5rem 2.75rem;
+    }
+    .audit-bullets { list-style: none; display: flex; flex-direction: column; gap: 1.5rem; }
+    .audit-bullet {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .audit-bullet-tag {
+      font-family: 'Courier New', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+    .audit-bullet strong {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+    .audit-bullet p {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+    .audit-price { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.04em; color: var(--text-primary); margin-bottom: 0.2rem; }
+    .audit-price-sub {
+      font-size: 0.6875rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .guarantee-box {
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.5rem;
+      background: rgba(195,203,162,0.04);
+      margin-bottom: 1.75rem;
+    }
+    .guarantee-label {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .guarantee-text {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* PROCESS */
+    #process { padding: 96px 0; }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+    .process-card {
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.75rem 2.25rem;
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+    .process-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 1px var(--accent-border), 0 12px 40px rgba(195,203,162,0.07);
+      transform: translateY(-3px);
+    }
+    .donut-wrap {
+      width: 68px; height: 68px;
+      margin-bottom: 1.5rem;
+    }
+    .donut-ring { fill: none; stroke: var(--border); stroke-width: 5.5; }
+    .donut-progress {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-dasharray: 163.36;
+      stroke-dashoffset: 163.36;
+      transform-origin: center;
+      transform: rotate(-90deg);
+      transition: stroke-dashoffset 1.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .process-step-id {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-family: 'Courier New', monospace;
+      margin-bottom: 0.4rem;
+    }
+    .process-step-title {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.625rem;
+      letter-spacing: -0.015em;
+    }
+    .process-step-desc {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* PRICING */
+    #pricing {
+      padding: 96px 0;
+      background: var(--bg-deep);
+    }
+    .pricing-header { margin-bottom: 3rem; }
+    .pricing-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+      margin-top: 0.375rem;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .pricing-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem 2rem 2.5rem;
+      position: relative;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .pricing-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-light);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    }
+    .pricing-card.featured {
+      background: var(--bg-card);
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 1px var(--accent-border), 0 8px 32px rgba(195,203,162,0.06);
+    }
+    .pricing-card.featured:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), 0 16px 48px rgba(195,203,162,0.12);
+      transform: translateY(-4px);
+    }
+    .pricing-badge {
+      position: absolute;
+      top: -1px; right: 1.5rem;
+      background: var(--accent);
+      color: #0b1310;
+      font-size: 0.625rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    }
+    .pricing-tier {
+      font-size: 0.625rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+    .pricing-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: -0.01em;
+      margin-bottom: 1.25rem;
+    }
+    .pricing-price {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+      margin-bottom: 0.125rem;
+    }
+    .pricing-hosting {
+      font-size: 0.6875rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.625rem;
+    }
+    .pricing-tagline {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .pricing-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+      margin-bottom: 2rem;
+      flex: 1;
+    }
+    .pricing-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.625rem;
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .pricing-bullets li::before {
+      content: '→';
+      color: var(--accent);
+      font-size: 0.75rem;
+      flex-shrink: 0;
+      margin-top: 0.05rem;
+    }
+    .btn-outline {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      padding: 0.75rem 1.5rem;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-outline:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .btn-accent {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      padding: 0.75rem 1.5rem;
+      background: var(--accent);
+      color: #0b1310;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-accent:hover {
+      background: #d4dbb6;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(195,203,162,0.3);
+    }
+
+    /* CONTACT */
+    #contact { padding: 96px 0; }
+    .contact-wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .contact-wrap .section-title { margin-bottom: 0.75rem; }
+    .contact-wrap .section-intro { margin: 0 auto 2.5rem; }
+    .contact-form {
+      text-align: left;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+    }
+    .form-group { margin-bottom: 1.375rem; }
+    .form-label {
+      display: block;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .form-input, .form-textarea {
+      width: 100%;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      padding: 0.75rem 1rem;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      -webkit-appearance: none;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--text-muted); }
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(195,203,162,0.1);
+    }
+    .form-textarea { resize: vertical; min-height: 120px; }
+    .btn-submit {
+      width: 100%;
+      padding: 0.9375rem;
+      background: var(--accent);
+      color: #0b1310;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-submit:hover {
+      background: #d4dbb6;
+      box-shadow: 0 6px 24px rgba(195,203,162,0.25);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 2.25rem 0;
+      border-top: 1px solid var(--border);
+      background: var(--bg-deep);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo { font-size: 1rem; font-weight: 800; color: var(--text-primary); letter-spacing: -0.03em; }
+    .footer-copy { font-size: 0.75rem; color: var(--text-muted); }
+    .footer-links { display: flex; gap: 1.5rem; list-style: none; }
+    .footer-links a {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* FADE-IN */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .audit-body { grid-template-columns: 1fr; }
+      .audit-left { border-right: none; border-bottom: 1px solid var(--border); }
+      .metrics-grid { grid-template-columns: 1fr; }
+      .metric-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .metric-item:last-child { border-bottom: none; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .process-grid { grid-template-columns: 1fr; }
+      .audit-header, .audit-left, .audit-right { padding: 1.75rem; }
+      h1 { font-size: 2.25rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">batiq<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Tjänster</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#pricing">Priser</a></li>
+      <li><a href="#contact">Kontakt</a></li>
+    </ul>
+    <div class="nav-status">
+      <span class="status-dot"></span>
+      Tillgänglig för Q3-projekt
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-dot"></span>
+      Webbutveckling för tekniksektorn
+    </div>
+    <h1>Framtidssäkrad webbteknik för <em>Sveriges tekniksektor.</em></h1>
+    <p class="hero-sub">Vi bygger blixtsnabba, statiska hemsidor med noll kronor i fasta månadskostnader. Skräddarsydd kod, kompromisslös prestanda och djup branschförståelse.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1 6.5h11M6.5 1l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Säkra din digitala närvaro
+      </a>
+      <a href="#process" class="btn-ghost">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1.5a5 5 0 100 10 5 5 0 000-10z" stroke="currentColor" stroke-width="1.3"/><path d="M6.5 4v3l2 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Vår process
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section id="metrics">
+  <div class="container">
+    <div class="metrics-grid">
+      <div class="metric-item">
+        <div class="metric-icon">
+          <!-- Bolt / Lightning -->
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10.5 2L4 10h5.5L7.5 16l7-8H9L10.5 2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="metric-text">
+          <span class="metric-label">Laddningstid</span>
+          <span class="metric-value" id="counter-ms">&lt;200ms</span>
+          <span class="metric-sub">Genomsnittlig TTFB</span>
+        </div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-icon">
+          <!-- Wallet -->
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="5" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M2 8h14" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M5 3.5C5 3.5 7 2 9 2s4 1.5 4 1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="13" cy="11.5" r="1" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="metric-text">
+          <span class="metric-label">Hostingkostnad</span>
+          <span class="metric-value">0 kr/mån</span>
+          <span class="metric-sub">Statisk deploy, noll drift</span>
+        </div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-icon">
+          <!-- Shield -->
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 2L3 4.5v4.75C3 12.65 5.7 15.5 9 16.5c3.3-1 6-3.85 6-7.25V4.5L9 2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M6 9l2 2 3.5-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="metric-text">
+          <span class="metric-label">Säkerhet</span>
+          <span class="metric-value" style="font-size:1.125rem; line-height:1.25; padding-top:0.1rem;">100% Statisk</span>
+          <span class="metric-sub">Jamstack-arkitektur</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="services-header fade-in">
+      <span class="section-tag">01 / Tjänster</span>
+      <h2 class="section-title">Våra tjänster</h2>
+      <p class="section-intro">Vi har skalat bort allt onödigt fluff. Vi levererar ren digital prestanda och visuell auktoritet anpassad för företag som värdesätter teknisk precision.</p>
+    </div>
+    <div class="services-grid fade-in">
+      <div class="service-card">
+        <div class="service-id">[ 01.01 ]</div>
+        <div class="service-name">Grafisk Profilering &amp; DNA</div>
+        <p class="service-desc">Helhetsgrepp kring visuellt uttryck för att matcha teknisk expertis. Genom färg, form och typografi ifrån vår varumärkesguide ser vi till att rätt känsla förmedlas. Inkluderar komplett varumärkesguide, logotyp (primär och sekundär) samt sajtikon.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-id">[ 01.02 ]</div>
+        <div class="service-name">Skräddarsydd Webbdesign</div>
+        <p class="service-desc">Blixtsnabba, säkra och mobilanpassade webbplatser byggda utan tunga och osäkra system. Vi optimerar sajtens arkitektur för hög konvertering, ren kodstruktur och branschspecifik SEO, vilket ger era besökare ett gediget första intryck.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIT -->
+<section id="audit">
+  <div class="container">
+    <div class="fade-in">
+      <div class="audit-inner">
+        <div class="audit-header">
+          <span class="section-tag">[ 01.03 ] Diagnos</span>
+          <h2 class="section-title" style="margin-bottom:0.75rem;">Teknisk Besiktning</h2>
+          <p class="section-intro">Är ni osäkra på hur er nuvarande hemsida faktiskt presterar? Vi gör en oberoende digital besiktning av er sajt och sammanställer en konkret, teknisk rapport som ni kan ta vidare till er nuvarande utvecklare eller använda som underlag hos oss.</p>
+        </div>
+        <div class="audit-body">
+          <div class="audit-left">
+            <ul class="audit-bullets">
+              <li class="audit-bullet">
+                <span class="audit-bullet-tag">[ Performance &amp; Speed ]</span>
+                <strong>Hastighet &amp; Serverprestanda</strong>
+                <p>Analys av laddtider, tunga skript och serverrespons.</p>
+              </li>
+              <li class="audit-bullet">
+                <span class="audit-bullet-tag">[ SEO &amp; Synlighet ]</span>
+                <strong>Sökmotoroptimering</strong>
+                <p>Granskning av branschnyckelord, struktur och lokal rankning på Google.</p>
+              </li>
+              <li class="audit-bullet">
+                <span class="audit-bullet-tag">[ UX &amp; Konvertering ]</span>
+                <strong>Användarupplevelse</strong>
+                <p>Test av mobilanpassning, trasiga länkar och hur snabbt en kund hittar era certifieringar.</p>
+              </li>
+            </ul>
+          </div>
+          <div class="audit-right">
+            <div class="audit-price">3 500 kr</div>
+            <div class="audit-price-sub">Fast pris exkl. moms</div>
+            <div class="guarantee-box">
+              <div class="guarantee-label">Prestandagaranti</div>
+              <p class="guarantee-text">Om ni väljer att bygga om er hemsida hos oss inom 30 dagar, drar vi av hela kostnaden för besiktningen på er slutfaktura. Det blir i praktiken helt kostnadsfritt.</p>
+            </div>
+            <a href="#contact" class="btn-primary" style="text-decoration:none; display:inline-flex;">
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1 6.5h11M6.5 1l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Beställ en digital besiktning
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="fade-in">
+      <span class="section-tag">02 / Flöde</span>
+      <h2 class="section-title">Vår process</h2>
+      <p class="section-intro" style="margin-bottom:0;">Fyra tydliga steg från idé till en live-sajt som faktiskt presterar.</p>
+    </div>
+    <div class="process-grid fade-in">
+      <div class="process-card">
+        <div class="donut-wrap">
+          <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+            <circle class="donut-ring" cx="36" cy="36" r="26"/>
+            <circle class="donut-progress" cx="36" cy="36" r="26" data-percent="25"/>
+          </svg>
+        </div>
+        <div class="process-step-id">01</div>
+        <div class="process-step-title">Strategi &amp; Kartläggning</div>
+        <p class="process-step-desc">Inledande möte där vi analyserar era behov och sätter strategin.</p>
+      </div>
+      <div class="process-card">
+        <div class="donut-wrap">
+          <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+            <circle class="donut-ring" cx="36" cy="36" r="26"/>
+            <circle class="donut-progress" cx="36" cy="36" r="26" data-percent="50"/>
+          </svg>
+        </div>
+        <div class="process-step-id">02</div>
+        <div class="process-step-title">Arkitektur &amp; Struktur</div>
+        <p class="process-step-desc">Vi sätter upp sajtens tekniska ramverk, sidstruktur och flöden för optimal SEO.</p>
+      </div>
+      <div class="process-card">
+        <div class="donut-wrap">
+          <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+            <circle class="donut-ring" cx="36" cy="36" r="26"/>
+            <circle class="donut-progress" cx="36" cy="36" r="26" data-percent="75"/>
+          </svg>
+        </div>
+        <div class="process-step-id">03</div>
+        <div class="process-step-title">Utkast &amp; Produktion</div>
+        <p class="process-step-desc">Vi bygger ett skarpt, visuellt utkast så ni ser exakt vad ni får innan färdigställande.</p>
+      </div>
+      <div class="process-card">
+        <div class="donut-wrap">
+          <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+            <circle class="donut-ring" cx="36" cy="36" r="26"/>
+            <circle class="donut-progress" cx="36" cy="36" r="26" data-percent="100"/>
+          </svg>
+        </div>
+        <div class="process-step-id">04</div>
+        <div class="process-step-title">Serverlös Lansering</div>
+        <p class="process-step-desc">Sidan driftsätts live, blixtsnabb med 0 kr i fasta hostingavgifter.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="pricing-header fade-in">
+      <span class="section-tag">03 / Priser</span>
+      <h2 class="section-title">Prispaket anpassade för tillväxt</h2>
+      <p class="pricing-subtitle">Fast pris för produktion. 0 kr i fasta månadskostnader för hosting.</p>
+    </div>
+    <div class="pricing-grid fade-in">
+
+      <!-- CORE -->
+      <div class="pricing-card">
+        <div class="pricing-tier">CORE</div>
+        <div class="pricing-name">Startpaket</div>
+        <div class="pricing-price">9 500 kr</div>
+        <div class="pricing-hosting">Hosting: 0 kr/mån</div>
+        <p class="pricing-tagline">För det mindre bolaget som vill ha ett digitalt visitkort i elitklass.</p>
+        <ul class="pricing-bullets">
+          <li>Upp till 5 unika sidor</li>
+          <li>Skräddarsydd webbdesign</li>
+          <li>100% Mobilanpassad</li>
+          <li>On-Page SEO-struktur</li>
+          <li>Integrerat kontaktformulär</li>
+        </ul>
+        <a href="#contact" class="btn-outline">Välj Core</a>
+      </div>
+
+      <!-- SCALE -->
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Populärast</div>
+        <div class="pricing-tier">SCALE</div>
+        <div class="pricing-name">Pluspaket</div>
+        <div class="pricing-price">24 500 kr</div>
+        <div class="pricing-hosting">Hosting: 0 kr/mån</div>
+        <p class="pricing-tagline">För etablerade bolag som vill expandera och ha möjligheten att uppdatera text live på egen hand.</p>
+        <ul class="pricing-bullets">
+          <li>Allt i CORE ingår</li>
+          <li>Upp till 12 unika sidor</li>
+          <li>Headless CMS (ändra text själv)</li>
+          <li>Utökad SEO &amp; sökordsanalys</li>
+          <li>Hastighetsgaranti (&lt;200ms)</li>
+          <li>Google Analytics-integration</li>
+        </ul>
+        <a href="#contact" class="btn-accent">Välj Scale</a>
+      </div>
+
+      <!-- ENTERPRISE -->
+      <div class="pricing-card">
+        <div class="pricing-tier">ENTERPRISE</div>
+        <div class="pricing-name">Fullservice</div>
+        <div class="pricing-price" style="font-size:1.5rem; padding-top:0.3rem;">Offertbaserat</div>
+        <div class="pricing-hosting">Hosting: 0 kr/mån</div>
+        <p class="pricing-tagline">För större verksamheter med specifika krav på skräddarsydda integrationer och djupanalys.</p>
+        <ul class="pricing-bullets">
+          <li>Obegränsat antal sidor</li>
+          <li>Komplett Grafisk Profilering inkluderat</li>
+          <li>Skräddarsydda API-kopplingar</li>
+          <li>Avancerade animationer &amp; interaktioner</li>
+          <li>Djupgående teknisk branschanalys</li>
+        </ul>
+        <a href="#contact" class="btn-outline">Begär Offert</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrap">
+      <div class="fade-in">
+        <span class="section-tag">04 / Kontakt</span>
+        <h2 class="section-title">Redo att uppgradera?</h2>
+        <p class="section-intro">Inget säljsnack eller komplicerade avtal. Berätta vad ni behöver, så återkommer vi med en teknisk analys och ett fast pris.</p>
+      </div>
+      <div class="contact-form fade-in">
+        <form action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="hidden" name="access_key" value="0addefa5-6044-4ade-a266-0039ee02e730" />
+          <input type="hidden" name="subject" value="Ny förfrågan via batiq.se" />
+          <input type="hidden" name="redirect" value="false" />
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+          <div class="form-group">
+            <label class="form-label" for="name">Namn / Företag</label>
+            <input class="form-input" type="text" id="name" name="name" placeholder="Förnamn Efternamn / AB" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">E-postadress</label>
+            <input class="form-input" type="email" id="email" name="email" placeholder="namn@foretag.se" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="message">Beskriv era behov kort</label>
+            <textarea class="form-textarea" id="message" name="message" placeholder="T.ex. Vi är ett konsultbolag som vill modernisera vår digitala närvaro..." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit" id="submit-btn">Skicka förfrågan</button>
+          <p id="form-result" style="display:none; margin-top:1rem; font-size:0.8125rem; text-align:center;"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-logo">batiq.</span>
+    <span class="footer-copy">© 2025 batiq. Alla rättigheter förbehållna.</span>
+    <ul class="footer-links">
+      <li><a href="https://github.com" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  // FADE IN ON SCROLL
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+  fadeEls.forEach(el => fadeObserver.observe(el));
+
+  // DONUT CHART ANIMATION
+  const circumference = 2 * Math.PI * 26; // ~163.36
+  const donuts = document.querySelectorAll('.donut-progress');
+  const donutObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const pct = parseFloat(el.getAttribute('data-percent')) / 100;
+        const offset = circumference * (1 - pct);
+        const card = el.closest('.process-card');
+        const cards = Array.from(document.querySelectorAll('.process-card'));
+        const delay = cards.indexOf(card) * 150;
+        setTimeout(() => { el.style.strokeDashoffset = offset; }, delay);
+        donutObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.3 });
+  donuts.forEach(d => {
+    d.style.strokeDasharray = circumference;
+    d.style.strokeDashoffset = circumference;
+    donutObserver.observe(d);
+  });
+
+  // COUNTER ANIMATION: <200ms
+  const counterEl = document.getElementById('counter-ms');
+  let counterDone = false;
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !counterDone) {
+        counterDone = true;
+        const start = 780, end = 200, duration = 950;
+        const startTime = performance.now();
+        function tick(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const ease = 1 - Math.pow(1 - progress, 3);
+          counterEl.textContent = '<' + Math.round(start - (start - end) * ease) + 'ms';
+          if (progress < 1) requestAnimationFrame(tick);
+          else counterEl.textContent = '<200ms';
+        }
+        requestAnimationFrame(tick);
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  counterObserver.observe(counterEl);
+
+  // WEB3FORMS SUBMIT HANDLER
+  const form = document.querySelector('form[action="https://api.web3forms.com/submit"]');
+  const submitBtn = document.getElementById('submit-btn');
+  const formResult = document.getElementById('form-result');
+  if (form) {
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Skickar...';
+      formResult.style.display = 'none';
+      try {
+        const data = new FormData(form);
+        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
+        const json = await res.json();
+        if (json.success) {
+          formResult.style.display = 'block';
+          formResult.style.color = 'var(--accent)';
+          formResult.textContent = 'Tack! Vi återkommer inom kort.';
+          form.reset();
+          submitBtn.textContent = 'Skickat';
+        } else {
+          throw new Error(json.message);
+        }
+      } catch (err) {
+        formResult.style.display = 'block';
+        formResult.style.color = '#e87a7a';
+        formResult.textContent = 'Något gick fel. Försök igen eller kontakta oss direkt.';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Skicka förfrågan';
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
